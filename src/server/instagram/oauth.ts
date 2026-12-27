@@ -117,7 +117,7 @@ export async function completeOAuth(rawCode: string): Promise<ConnectResult> {
     token = await graphRequest({
       path: IG_TOKEN_URL,
       // Meta documents client_secret as a query parameter here; graphRequest logs path only.
-      query: { client_id: appId, client_secret: appSecret, code },
+      query: { client_id: appId, client_secret: appSecret, code, redirect_uri: oauthRedirectUri() },
       schema: tokenResponseSchema,
       retries: 0,
     });
