@@ -76,7 +76,7 @@ const graphErrorSchema = z.object({
   }),
 });
 
-/** api.instagram.com OAuth error envelope: `{ error_type, code, error_message }`. */
+/** Legacy OAuth error envelope: `{ error_type, code, error_message }`. */
 const oauthErrorSchema = z.object({
   error_type: z.string().optional(),
   code: z.number().optional(),
@@ -112,9 +112,9 @@ type QueryValue = string | number | boolean | undefined | null;
 
 export interface GraphRequestOptions<T> {
   method?: "GET" | "POST" | "DELETE";
-  /** Path relative to the versioned Graph base (e.g. `/me/media`) or an absolute https URL. */
+  /** Path relative to the versioned Graph base (e.g. `/{ig-user-id}/media`) or an absolute https URL. */
   path: string;
-  /** Sent as the `access_token` query parameter (documented for every IG Login endpoint). */
+  /** Sent as the `access_token` query parameter. */
   accessToken?: string;
   query?: Record<string, QueryValue>;
   /** application/x-www-form-urlencoded body. */
@@ -286,5 +286,6 @@ export function safeErrorMessage(
   // Long opaque strings in error text (e.g. echoed tokens) are redacted defensively.
   msg = msg.replace(/\b(IG|EA|IGQ)[A-Za-z0-9_-]{40,}\b/g, "[redacted]");
   msg = msg.replace(/access_token=[^&\s]+/gi, "access_token=[redacted]");
+  msg = msg.replace(/client_secret=[^&\s]+/gi, "client_secret=[redacted]");
   return msg.length > max ? `${msg.slice(0, max - 1)}…` : msg;
 }

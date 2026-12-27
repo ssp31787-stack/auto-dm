@@ -1,29 +1,22 @@
 import "server-only";
 
 /**
- * Instagram API with Instagram Login endpoints.
- *
- * Graph API version: v25.0 was released 2026-02-18 (v26.0 on 2026-07-29). We pin to v25.0,
- * a version with a long support window that every endpoint used here supports. Bump deliberately
- * after reading https://developers.facebook.com/docs/graph-api/changelog/versions
+ * Instagram API with Unified Login endpoints (Facebook Login for Business + config_id).
+ * Graph calls go to graph.facebook.com with a Business Integration System User access token.
  */
-export const GRAPH_API_VERSION = "v25.0";
-export const GRAPH_HOST = "https://graph.instagram.com";
+export const GRAPH_API_VERSION = "v27.0";
+export const GRAPH_HOST = "https://graph.facebook.com";
 export const GRAPH_BASE_URL = `${GRAPH_HOST}/${GRAPH_API_VERSION}`;
 
-/** Authorization dialog (user-facing). */
-export const IG_AUTHORIZE_URL = "https://www.instagram.com/oauth/authorize";
-/** Code -> short-lived token exchange (note: api.instagram.com, not graph). */
-export const IG_SHORT_TOKEN_URL = "https://api.instagram.com/oauth/access_token";
-/** Short-lived -> long-lived (60 days) exchange. Unversioned per Meta docs. */
-export const IG_LONG_TOKEN_URL = `${GRAPH_HOST}/access_token`;
-/** Long-lived token refresh (token must be >= 24h old and not expired). */
-export const IG_REFRESH_TOKEN_URL = `${GRAPH_HOST}/refresh_access_token`;
+/** Unified Login authorization dialog (user-facing). Permissions come from the configuration. */
+export const IG_AUTHORIZE_URL = "https://www.facebook.com/dialog/oauth";
+/** Code -> Business Integration System User access token exchange. */
+export const IG_TOKEN_URL = `${GRAPH_BASE_URL}/oauth/access_token`;
 
 export const IG_SCOPES = [
-  "instagram_business_basic",
-  "instagram_business_manage_comments",
-  "instagram_business_manage_messages",
+  "instagram_basic",
+  "instagram_manage_comments",
+  "instagram_manage_messages",
 ] as const;
 
 /** Meta limit for Private Reply / DM text. */
