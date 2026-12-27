@@ -25,7 +25,7 @@ function back(query: string): NextResponse {
 
 /**
  * Instagram redirects here with `?code&state` (or `?error=access_denied`). Verifies the CSRF
- * state, exchanges the code for a long-lived token, stores the account and subscribes webhooks.
+ * state, exchanges the code for a system-user token, stores the account and subscribes webhooks.
  * Redirects to `/settings?tab=instagram&connected=1` (`&warning=subscribe_failed` if the webhook
  * subscription failed) or `/settings?tab=instagram&error=<code>`.
  */
