@@ -12,7 +12,7 @@ export const VERSION_CHECK_MIN_INTERVAL_MS = 60 * 1000;
 /** While the app stays visible the version is checked on this interval. */
 export const VERSION_POLL_INTERVAL_MS = 5 * 60 * 1000;
 /** A client navigation that has not committed after this long is treated as stuck. */
-export const NAVIGATION_WATCHDOG_MS = 10 * 1000;
+export const NAVIGATION_WATCHDOG_MS = 25 * 1000;
 
 const versionResponseSchema = z.object({
   version: z.string().max(50),
