@@ -13,6 +13,10 @@ export const metaAppSchema = z.object({
     .refine((v) => v === "" || (v.length >= 16 && v.length <= 128), "The App Secret is 16–128 characters")
     .optional()
     .default(""),
+  configId: z
+    .string()
+    .trim()
+    .regex(/^\d{5,25}$/, "The Configuration ID is a number (5–25 digits)"),
 });
 
 export const processingSchema = z.object({
