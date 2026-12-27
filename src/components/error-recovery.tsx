@@ -209,7 +209,8 @@ function useVersionCheck(): void {
  */
 function navigationPending(fromKey: string | null): boolean {
   if (fromKey !== null && navigationKey(new URL(window.location.href)) === fromKey) return true;
-  return document.querySelector("[data-route-loading]") !== null;
+  const skeleton = document.querySelector("[data-route-loading]");
+  return skeleton instanceof HTMLElement && skeleton.offsetParent !== null;
 }
 
 /**
