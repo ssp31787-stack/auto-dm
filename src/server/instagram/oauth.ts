@@ -14,7 +14,7 @@ import { GraphApiError, graphId, graphRequest, safeErrorMessage } from "./graph"
 const log = logger("oauth");
 
 export const OAUTH_STATE_COOKIE = "ig_oauth_state";
-export const OAUTH_STATE_MAX_AGE_S = 10 * 60;
+export const OAUTH_STATE_MAX_AGE_S = 30 * 60;
 export const OAUTH_CALLBACK_PATH = "/api/instagram/oauth/callback";
 
 /** Machine-readable failure reasons surfaced to the settings page as `?error=<code>`. */
