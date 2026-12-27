@@ -76,6 +76,7 @@ export type MetaReviewUrls = {
 export function InstagramTab(props: {
   appId: string;
   appSecretConfigured: boolean;
+  configId: string;
   account: Account | null;
   webhookUrl: string;
   redirectUri: string;
@@ -86,12 +87,13 @@ export function InstagramTab(props: {
   webhookRequests: WebhookRequestView[];
   subscription: SubscriptionStatus | null;
 }) {
-  const configured = !!props.appId && props.appSecretConfigured;
+  const configured = !!props.appId && props.appSecretConfigured && !!props.configId;
   return (
     <div className="grid max-w-3xl grid-cols-1 gap-6">
       <MetaAppCard
         appId={props.appId}
         secretConfigured={props.appSecretConfigured}
+        configId={props.configId}
         redirectUri={props.redirectUri}
       />
       <ConnectionCard account={props.account} configured={configured} />
@@ -145,15 +147,17 @@ function CopyField({
 function MetaAppCard({
   appId,
   secretConfigured,
+  configId,
   redirectUri,
 }: {
   appId: string;
   secretConfigured: boolean;
+  configId: string;
   redirectUri: string;
 }) {
   const router = useRouter();
   const [pending, start] = useTransition();
-  const [values, setValues] = useState({ appId, appSecret: "" });
+  const [values, setValues] = useState({ appId, appSecret: "", configId });
   const [errors, setErrors] = useState<FieldErrors>({});
 
   return (
@@ -180,10 +184,10 @@ function MetaAppCard({
         <CardHeader>
           <CardTitle>Meta app</CardTitle>
           <CardDescription>
-            From developers.facebook.com → your app → Instagram → API setup with Instagram login.
+            From developers.facebook.com → your app. App ID/Secret: App settings → Basic. Configuration ID: API setup with Unified login.
           </CardDescription>
           <CardAction>
-            {appId && secretConfigured ? (
+            {appId && secretConfigured && configId ? (
               <Badge variant="success">
                 <CheckCircle2 aria-hidden /> Configured
               </Badge>
@@ -197,7 +201,7 @@ function MetaAppCard({
         <CardContent className="grid gap-4">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="grid gap-2">
-              <Label htmlFor="meta-app-id">Instagram App ID</Label>
+              <Label htmlFor="meta-app-id">Meta App ID</Label>
               <Input
                 id="meta-app-id"
                 inputMode="numeric"
@@ -211,7 +215,7 @@ function MetaAppCard({
             </div>
             <div className="grid gap-2">
               <Label htmlFor="meta-app-secret" className="flex items-center gap-2">
-                Instagram App Secret
+                Meta App Secret
                 {secretConfigured ? (
                   <span className="text-success inline-flex items-center gap-1 text-xs font-normal">
                     <ShieldCheck className="size-3.5" aria-hidden /> stored encrypted
@@ -233,11 +237,27 @@ function MetaAppCard({
               <FieldError id="meta-app-secret-error" errors={errors.appSecret} />
             </div>
           </div>
+          <div className="grid gap-2">
+            <Label htmlFor="meta-config-id">Unified Login Configuration ID</Label>
+            <Input
+              id="meta-config-id"
+              inputMode="numeric"
+              autoComplete="off"
+              value={values.configId}
+              onChange={(e) => setValues((v) => ({ ...v, configId: e.target.value }))}
+              aria-invalid={!!errors.configId}
+              aria-describedby={`meta-config-id-help${errors.configId ? " meta-config-id-error" : ""}`}
+            />
+            <p id="meta-config-id-help" className="text-muted-foreground text-xs">
+              From API setup with Unified login → your selected configuration. Not a secret.
+            </p>
+            <FieldError id="meta-config-id-error" errors={errors.configId} />
+          </div>
           <CopyField
             id="oauth-redirect"
             label="OAuth redirect URI"
             value={redirectUri}
-            help="Add this under “Valid OAuth Redirect URIs” in the Instagram business login settings."
+            help="Add this as the Redirect URL in API setup with Unified login."
           />
         </CardContent>
         <CardFooter className="justify-end border-t">
@@ -261,7 +281,7 @@ function ConnectionCard({ account, configured }: { account: Account | null; conf
       <CardHeader>
         <CardTitle>Instagram account</CardTitle>
         <CardDescription>
-          A professional (Business or Creator) account. Tokens refresh automatically every day.
+          A professional (Business or Creator) account in your business portfolio. Unified Login token does not expire.
         </CardDescription>
       </CardHeader>
       <CardContent>
@@ -285,7 +305,7 @@ function ConnectionCard({ account, configured }: { account: Account | null; conf
                 <p className="text-muted-foreground text-xs">
                   {account.tokenExpiresAt
                     ? `Token valid until ${formatDateTime(account.tokenExpiresAt)}${daysLeft !== null ? ` (${daysLeft} days)` : ""}`
-                    : "Token expiry unknown"}
+                    : "Token does not expire"}
                 </p>
               </div>
             </div>
@@ -345,7 +365,7 @@ function ConnectionCard({ account, configured }: { account: Account | null; conf
               <p className="font-medium">Not connected</p>
               <p className="text-muted-foreground text-sm">
                 {configured
-                  ? "You'll be sent to Instagram to approve access."
+                  ? "You'll be sent to Meta Unified Login to approve access."
                   : "Save your Meta app credentials above first."}
               </p>
             </div>
@@ -480,10 +500,10 @@ function WebhookCard({
           </div>
         </div>
         <ol className="text-muted-foreground grid list-decimal gap-1.5 pl-5 text-sm marker:font-medium">
-          <li>In your Meta app open Instagram → API setup with Instagram login → Configure webhooks.</li>
+          <li>In your Meta app open API setup with Unified login → Configure webhooks.</li>
           <li>Paste the callback URL and verify token, then click “Verify and save”.</li>
           <li>
-            Subscribe to the <code className="text-foreground">comments</code> field.
+            Subscribe to the <code className="text-foreground">comments</code> and <code className="text-foreground">messaging_postbacks</code> fields.
           </li>
           <li>
             Connect your account above (this also subscribes it to webhooks), then comment on a post from a{" "}
@@ -570,8 +590,7 @@ function MetaReviewCard({ urls, contactConfigured }: { urls: MetaReviewUrls; con
               Business login settings
             </h3>
             <p className="text-muted-foreground text-xs">
-              Instagram → API setup with Instagram login → Set up Instagram business login → Business login
-              settings.
+              Facebook Login for Business settings in your Meta app.
             </p>
           </div>
           <CopyField

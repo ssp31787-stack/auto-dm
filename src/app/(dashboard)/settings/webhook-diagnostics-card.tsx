@@ -51,7 +51,7 @@ const VERDICTS: Record<
   rejected: {
     title: "Meta is calling, but the last request was rejected",
     tone: "warning",
-    body: "See the reason in the table. “Signature invalid” almost always means the App Secret saved here isn't the Instagram App Secret of the app sending webhooks.",
+    body: "See the reason in the table. “Signature invalid” almost always means the App Secret saved here isn't the Meta App Secret of the app sending webhooks.",
   },
   other_account: {
     title: "Webhooks arrive, but not for the connected account",

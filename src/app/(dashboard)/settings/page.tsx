@@ -28,7 +28,7 @@ export const metadata: Metadata = { title: "Settings" };
 const TABS = ["account", "instagram", "processing", "n8n", "about"] as const;
 
 const OAUTH_ERRORS: Record<string, string> = {
-  missing_app_credentials: "Add your Meta App ID and App Secret first.",
+  missing_app_credentials: "Add your Meta App ID, App Secret and Unified Login Configuration ID first.",
   access_denied: "Instagram authorization was cancelled.",
   invalid_state: "The connection request expired or was tampered with. Please try again.",
   missing_code: "Instagram didn't return an authorization code. Please try again.",
@@ -113,6 +113,7 @@ export default async function SettingsPage({
           <InstagramTab
             appId={settings["meta.appId"].value ?? ""}
             appSecretConfigured={settings["meta.appSecret"].configured}
+            configId={settings["meta.configId"].value ?? ""}
             account={
               account
                 ? {
